@@ -7,6 +7,8 @@ _OPS = {
     ast.USub: op.neg, ast.UAdd: op.pos,
 }
 
+MAX_RESULT = 10 ** 300
+
 
 def _eval(node):
     if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
@@ -15,7 +17,11 @@ def _eval(node):
         left, right = _eval(node.left), _eval(node.right)
         if isinstance(node.op, ast.Pow) and abs(right) > 100:
             raise ValueError("expoente muito grande")
-        return _OPS[type(node.op)](left, right)
+        result = _OPS[type(node.op)](left, right)
+        # Sem este limite, potências encadeadas ocupam a CPU e a memória do servidor.
+        if abs(result) > MAX_RESULT:
+            raise ValueError("resultado muito grande")
+        return result
     if isinstance(node, ast.UnaryOp) and type(node.op) in _OPS:
         return _OPS[type(node.op)](_eval(node.operand))
     raise ValueError("expressão não permitida")

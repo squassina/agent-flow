@@ -22,7 +22,7 @@ cd frontend && streamlit run app.py              # terminal 2
 ## Notes
 - Models: the Agents tab lists models live from your keys (🔄 button) and also accepts a typed model name. Gemini models need the `gemini/` prefix (e.g. `gemini/gemini-2.5-flash`).
 - `backend/runner.py` runs each flow in a background task with its own DB session and records every step.
-- This app has no authentication. Do not expose it publicly without a login or reverse-proxy auth.
+- The ports listen on `127.0.0.1` only. This app has no authentication. Do not expose it publicly without a login or reverse-proxy auth.
 
 ## Agent context and memory
 - **Flow context mode**
