@@ -81,5 +81,5 @@ cd full && pip install -r requirements.txt pytest && python -m pytest tests
 The tests cover the calculator tool and how each step receives context. They do not call any AI provider.
 
 ## Known limitations
-- Full: if you have a database from an earlier version, delete it (`docker compose down -v`) because the schema changed.
+- Full: if you need to reset a database after a schema change, follow the [data-reset warning and instructions](full/README.md#data-reset). The reset command is destructive.
 - Lite: web search is not possible without a server because of browser CORS rules.
