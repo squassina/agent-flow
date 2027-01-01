@@ -9,7 +9,23 @@ docker compose up --build
 ```
 - UI: http://localhost:8501
 - API docs: http://localhost:8000/docs
-- Data lives in the `agent_data` volume. Reset with `docker compose down -v`.
+- Data lives in the `agent_data` volume. See [Data reset](#data-reset) before removing it.
+
+## Data reset
+
+**Warning: `docker compose down -v` permanently deletes the persisted Agent Flow data stored in the `agent_data` Docker volume, including run history and database contents. This operation cannot be undone.**
+
+Before running it:
+1. Back up any data you need.
+2. Stop and remove the containers while preserving the volume with `docker compose down` (without `-v`) if you only want to stop the application.
+
+Only when you intentionally want to erase the persisted data, run:
+
+```bash
+docker compose down -v
+```
+
+You will lose the data in `agent_data`; the application will create a fresh database on the next start.
 
 ## Run without Docker
 ```bash
