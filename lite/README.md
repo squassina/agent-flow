@@ -1,5 +1,7 @@
 # Agent Flow: Lite version (static)
 
+[English](README.md) · [Português (Brasil)](README.pt-BR.md)
+
 A single `index.html`: agents, flows, runs, history and token report, all in the browser. Data and API keys are stored in `localStorage`; requests go straight to OpenAI, Anthropic and Gemini.
 
 ## Use
