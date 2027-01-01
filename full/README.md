@@ -1,5 +1,7 @@
 # Agent Flow: Full version (Docker)
 
+[English](README.md) · [Português (Brasil)](README.pt-BR.md)
+
 FastAPI backend + Streamlit UI + SQLite, running in a single container. Multi-provider via LiteLLM, with tools (calculator, web search), live run view, history, and token/cost reports.
 
 ## Run
